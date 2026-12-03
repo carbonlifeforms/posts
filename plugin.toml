@@ -1,0 +1,56 @@
+# A dated piece. A notice, a match report, an essay, a journal entry.
+id = "posts"
+name = "Posts"
+version = 1
+runtime = "none"
+
+[[collection]]
+id = "posts"
+name = "Posts"
+path = "/posts/{slug}"
+list_path = "/posts/"
+list_template = "list.html"
+page_template = "page.html"
+title = "title"
+slug = "slug"
+status = "status"
+sort = "-published_at"
+
+[[collection.field]]
+id = "title"
+type = "text"
+required = true
+
+[[collection.field]]
+id = "slug"
+type = "slug"
+from = "title"
+
+[[collection.field]]
+id = "published_at"
+type = "datetime"
+help = "The date on the piece."
+
+[[collection.field]]
+id = "section"
+type = "text"
+help = "A section word, such as Harbour or Notice. It does not make a tag page."
+
+[[collection.field]]
+id = "summary"
+type = "text"
+widget = "textarea"
+help = "The sentence under the title."
+
+[[collection.field]]
+id = "image"
+type = "image"
+help = "A picture for the piece. Leave it empty for a piece that is only words."
+
+[[collection.field]]
+id = "body"
+type = "markdown"
+
+[[collection.field]]
+id = "status"
+type = "status"

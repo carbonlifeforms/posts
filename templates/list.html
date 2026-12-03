@@ -1,0 +1,15 @@
+<section class="index posts">
+  <h1>Posts</h1>
+  <ol>
+    {{ range .Items }}
+    <li>
+      <a href="{{ .url }}">
+        {{ with .section }}<span class="section">{{ . }}</span>{{ end }}
+        <span class="title">{{ .title }}</span>
+        <time>{{ .published_at | date "2 January 2006" }}</time>
+      </a>
+      {{ with .summary }}<p>{{ . }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</section>
